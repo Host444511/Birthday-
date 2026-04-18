@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- BEAUTIFUL FONT -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600&family=Great+Vibes&display=swap" rel="stylesheet">
+
+<title>For My Love ❤️</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: black;
+  color: white;
+  text-align: center;
+  overflow: hidden;
+}
+
+/* BACKGROUND */
+.bg {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.35;
+  z-index: -1;
+}
+
+/* CONTENT */
+.container {
+  padding: 40px 20px;
+  margin-top: 35%;
+}
+
+h2 {
+  font-family: 'Great Vibes', cursive;
+  font-size: 32px;
+  color: #ff9eb5;
+}
+
+p {
+  font-size: 18px;
+  line-height: 1.7;
+}
+
+/* BUTTON */
+button {
+  margin-top: 30px;
+  padding: 14px 35px;
+  border: none;
+  border-radius: 30px;
+  background: linear-gradient(45deg, #ff4b5c, #ff7eb3);
+  color: white;
+  font-size: 17px;
+  box-shadow: 0 0 15px rgba(255,75,92,0.6);
+}
+
+/* FADE */
+.fade {
+  animation: fade 0.6s ease-in-out;
+}
+
+@keyframes fade {
+  from {opacity: 0;}
+  to {opacity: 1;}
+}
+</style>
+</head>
+
+<body>
+
+<img src="photo1.jpg" class="bg" id="bg">
+
+<div class="container fade" id="content">
+  <h2 id="title">🎁 A Special Surprise 💖</h2>
+  <p id="text">Tap karo jaan… kuch pyara sa hai tumhare liye 🥺💞</p>
+  <button onclick="next()">Tap Here ❤️</button>
+</div>
+
+<!-- MUSIC FIXED -->
+<audio id="music" loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+let step = 0;
+
+const data = [
+  {
+    title: "🎂 Happy Birthday Motu Ram ❤️🎉",
+    text: "Aaj ka din sirf tumhara hai… aur main chahta hoon tum hamesha smile karti raho 😊💖",
+    bg: "photo1.jpg"
+  },
+  {
+    title: "Kritisha Bhardwaj 💕",
+    text: "Tum meri life me aayi… aur sab kuch suddenly perfect lagne laga 🥺✨",
+    bg: "photo2.jpg"
+  },
+  {
+    title: "Sach bolu… 😌",
+    text: "Main lucky hoon ki tum meri ho 💞",
+    bg: "video1.mp4"
+  },
+  {
+    title: "Tumhari smile 😍",
+    text: "Mere liye duniya ki sabse beautiful cheez hai ❤️",
+    bg: "video2.mp4"
+  },
+  {
+    title: "Kabhi socha nahi tha… 😶",
+    text: "Ki koi itna special ban jayega meri life me 💖",
+    bg: "photo1.jpg"
+  },
+  {
+    title: "You know what? 😉",
+    text: "You are the best thing that happened in my life 🥺❤️",
+    bg: "photo2.jpg"
+  },
+  {
+    title: "Chahe distance ho… 🌍",
+    text: "Par mera dil hamesha tumhare paas hi rahega 💞💫",
+    bg: "video1.mp4"
+  },
+  {
+    title: "Ek promise 🤞",
+    text: "Main hamesha tumhe khush rakhne ki koshish karta rahunga 😊❤️",
+    bg: "video2.mp4"
+  },
+  {
+    title: "Aur last me… 🥺",
+    text: "I Love You Forever 💖✨",
+    bg: "photo1.jpg"
+  },
+  {
+    title: "— Khuswant Kumar Roy 💌",
+    text: "Always yours… forever ❤️",
+    bg: "photo2.jpg"
+  }
+];
+
+function next(){
+  if(step === 0){
+    let m = document.getElementById("music");
+    m.play().catch(()=>{}); // FIX for mobile autoplay
+  }
+
+  if(step < data.length){
+    document.getElementById("title").innerText = data[step].title;
+    document.getElementById("text").innerText = data[step].text;
+
+    let bg = document.getElementById("bg");
+
+    if(data[step].bg.includes("mp4")){
+      let video = document.createElement("video");
+      video.src = data[step].bg;
+      video.autoplay = true;
+      video.loop = true;
+      video.muted = true;
+      video.className = "bg";
+      document.body.appendChild(video);
+      bg.style.display = "none";
+    } else {
+      bg.src = data[step].bg;
+      bg.style.display = "block";
+    }
+
+    document.getElementById("content").classList.remove("fade");
+    void document.getElementById("content").offsetWidth;
+    document.getElementById("content").classList.add("fade");
+
+    step++;
+  }
+}
+</script>
+
+</body>
+</html>
